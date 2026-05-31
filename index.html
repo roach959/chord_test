@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>读谱测试</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app" id="app">
+      <section class="practice" aria-labelledby="app-title">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">五线谱单音练习</p>
+            <h1 id="app-title">读谱测试</h1>
+          </div>
+          <button class="mobile-back" id="mobile-back" type="button" aria-label="返回上一题">
+            返回
+          </button>
+        </header>
+
+        <div class="staff-wrap" aria-live="polite">
+          <svg id="staff" class="staff" viewBox="0 0 760 330" role="img" aria-labelledby="staff-title staff-desc">
+            <title id="staff-title">当前测试音符</title>
+            <desc id="staff-desc">五线谱上显示一个自然音，答案默认隐藏。</desc>
+            <g id="ledger-lines"></g>
+            <g class="staff-lines" aria-hidden="true">
+              <line x1="170" y1="115" x2="660" y2="115"></line>
+              <line x1="170" y1="145" x2="660" y2="145"></line>
+              <line x1="170" y1="175" x2="660" y2="175"></line>
+              <line x1="170" y1="205" x2="660" y2="205"></line>
+              <line x1="170" y1="235" x2="660" y2="235"></line>
+            </g>
+            <text class="clef" x="92" y="237" aria-hidden="true">𝄞</text>
+            <g id="note-mark" class="note-mark">
+              <ellipse id="note-head" cx="430" cy="175" rx="24" ry="17" transform="rotate(-18 430 175)"></ellipse>
+              <line id="note-stem" x1="452" y1="169" x2="452" y2="82"></line>
+            </g>
+          </svg>
+        </div>
+
+        <div class="answer-panel">
+          <p class="answer-label">答案</p>
+          <p class="answer" id="answer">按空格显示</p>
+          <p class="progress" id="progress">第 1 题</p>
+        </div>
+
+        <div class="desktop-help" aria-hidden="true">
+          <span>空格：显示答案 / 下一题</span>
+          <span>←：返回上一题</span>
+        </div>
+      </section>
+
+      <aside class="settings" aria-labelledby="settings-title">
+        <h2 id="settings-title">选择音组</h2>
+        <p class="settings-note">默认从大字一组开始。切换音组后会重新开始。</p>
+        <fieldset class="group-grid" id="group-grid">
+          <legend class="sr-only">音组范围</legend>
+        </fieldset>
+      </aside>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
